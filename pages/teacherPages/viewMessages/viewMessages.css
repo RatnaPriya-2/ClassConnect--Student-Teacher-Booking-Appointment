@@ -1,0 +1,275 @@
+/* Card container */
+.all-app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.all-app-container-title {
+  font-size: 24px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+  padding-bottom: 15px;
+  border-bottom: 2px solid #5b677c68;
+}
+
+.all-containers {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.pending-message-container,
+.replied-message-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards {
+  padding: 0px 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out,
+    padding 0.3s ease-in-out;
+
+  z-index: 0;
+}
+
+.show {
+  max-height: 2000px;
+  opacity: 1;
+  padding-top: 20px;
+}
+.pending-message-title,
+.replied-message-title {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 15px;
+  background-color: #fc6f6f;
+  color: white;
+  border-radius: 5px;
+  z-index: 100;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.pending-message-title:hover,
+.replied-message-title:hover {
+  background-color: #ef4444;
+}
+
+/* Message Card */
+.message-card {
+  width: 95%;
+  margin: 0 auto;
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+
+  border: 1px solid #5b677c68;
+}
+
+/* Header with teacher + date */
+.msg-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.msg-date {
+  font-size: 13px;
+  color: #777;
+}
+
+/* Labels */
+.msg-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+/* Student Message Box */
+.msg-text {
+  border: 1px solid #5b677c68;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.student-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f86f68;
+}
+
+/* Teacher Reply Box */
+.reply-text {
+  border: 1px solid #5b677c68;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: #ccfadc;
+}
+
+/* Reply Pending */
+.reply-pending {
+  background: #fff6cf;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #7a6a00;
+  font-weight: 500;
+}
+
+.reply-to-student-message-btn {
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  background-color: #606f87;
+  color: white;
+  padding: 8px 20px;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.reply-to-student-message-btn:hover {
+  background-color: #374151;
+}
+.reply-to-student-message-btn:active {
+  transform: scale(0.95);
+}
+
+.message-modal {
+  background-color: #1f2937b5;
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: none;
+  place-items: center;
+  z-index: 9999;
+}
+
+.show-modal {
+  display: grid;
+}
+
+
+.hidden {
+  display: none;
+}
+
+.reply-message-box {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 550px;
+}
+
+.reply-message-box label {
+  display: inline-block;
+  padding-bottom: 10px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.reply-message-box textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.reply-btn,
+.cancel-btn {
+  margin-top: 10px;
+  padding: 8px 20px;
+  width: 100px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reply-btn {
+  background-color: #606f87;
+  margin-right: 15px;
+}
+.reply-btn:hover {
+  background-color: #3f4b5f;
+}
+
+.cancel-btn {
+  background-color: #f86f68;
+}
+.cancel-btn:hover {
+  background: #fc4a4a;
+}
+.reply-btn:active,
+.cancel-btn:active {
+  transform: scale(0.95);
+}
+
+/* 4K & Large Monitors */
+@media (max-width: 2560px) {
+}
+
+/* Laptops & Desktops (Large) */
+@media (max-width: 1440px) {
+}
+
+/* Laptops / Small Desktops */
+@media (max-width: 1200px) {
+}
+
+/* Tablets Landscape */
+@media (max-width: 992px) {
+}
+
+/* Tablets Portrait */
+@media (max-width: 768px) {
+}
+
+/* Large Phones */
+@media (max-width: 600px) {
+  .all-app-container-title {
+    text-align: center;
+  }
+
+  .pending-message-title,
+  .replied-message-title {
+    text-align: center;
+  }
+  .reply-message-box {
+    max-width: 500px;
+  }
+}
+/* Regular Phones */
+@media (max-width: 480px) {
+  .reply-message-box {
+    max-width: 380px;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 395px) {
+  .reply-message-box {
+    max-width: 340px;
+  }
+}
+
+/* Extra Small Phones (very rare, but safe) */
+@media (max-width: 320px) {
+}

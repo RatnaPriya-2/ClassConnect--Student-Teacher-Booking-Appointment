@@ -1,0 +1,269 @@
+/* General Layout */
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #374151;
+}
+
+/* Header */
+.header {
+  background: #1f2937;
+  padding: 0px 20px;
+  position: fixed;
+  width: 100%;
+  padding: 25px;
+}
+
+.logo {
+  color: #ef4444;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.roles-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.roles-login-block {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px;
+  margin-top: 100px;
+}
+
+/* Role Selection */
+
+/* Login Form */
+.login-form {
+  width: 40%;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.377);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-title {
+  font-size: 24px;
+  margin-bottom: 30px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Input Groups */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.input-group label {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  padding: 10px;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #374151;
+  box-shadow: 0px 0px 8px #374151;
+}
+
+/* Register Link */
+.register-group {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.register-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.register-buttons button {
+  margin: 0px auto;
+}
+
+.register-group span {
+  font-size: 14px;
+}
+
+.register-link {
+  text-decoration: none;
+}
+
+/* Login Button */
+button {
+  min-width: 150px;
+  display: block;
+  padding: 12px;
+  border: none;
+  background: #3f4b5f;
+  color: #fff;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: max-content;
+}
+
+button:hover {
+  background: #374151;
+}
+
+.register-buttons button {
+  background-color: #ef4444;
+  font-size: 13px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  margin: 0px auto;
+}
+
+.register-buttons button:hover {
+  background-color: #e43333;
+}
+
+button:active {
+  transform: scale(0.92);
+}
+
+.message-notification {
+  background-color: #1f2937;
+  max-width: 350px;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  padding: 10px 20px;
+  position: absolute;
+  top: 100px;
+  right: -400px;
+  transition: all 0.3s ease-in-out;
+}
+
+.show {
+  right: 20px;
+}
+
+.loading {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.211);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index:200000;
+}
+
+.loading img {
+  width: 70px;
+  height: 70px;
+}
+
+.show-loading {
+  display: flex;
+}
+
+.show-roles {
+  display: grid;
+}
+
+/* 4K & Large Monitors */
+@media (max-width: 2560px) {
+  /* styles */
+}
+
+/* Laptops & Desktops (Large) */
+@media (max-width: 1440px) {
+  /* styles */
+}
+
+/* Laptops / Small Desktops */
+@media (max-width: 1200px) {
+  .login-form {
+    width: 60%;
+  }
+}
+
+/* Tablets Landscape */
+@media (max-width: 992px) {
+  .login-form {
+    width: 70%;
+  }
+  /* styles */
+}
+
+/* Tablets Portrait */
+@media (max-width: 768px) {
+  .login-form {
+    width: 80%;
+  }
+}
+
+/* Large Phones */
+@media (max-width: 600px) {
+  .login-form {
+    width: 100%;
+  }
+  /* styles */
+}
+
+/* Regular Phones */
+@media (max-width: 480px) {
+  /* styles */
+}
+
+/* Small Phones */
+@media (max-width: 395px) {
+  /* styles */
+}
+
+/* Extra Small Phones (very rare, but safe) */
+@media (max-width: 320px) {
+  /* styles */
+}

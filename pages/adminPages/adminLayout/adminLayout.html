@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="./adminLayout.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard-container">
+      <header class="header">
+        <p class="logo">ClassConnect</p>
+        <div class="top-bar">
+          <div class="user-info">
+            <p>Hello, <span></span> 👋</p>
+          </div>
+        </div>
+      </header>
+      <div class="main">
+        <aside class="sidebar">
+          <ul class="menu">
+            <li data-target="dashboard" class="active">Dashboard</li>
+            <li data-target="add-teacher">Add Teacher</li>
+            <li data-target="manage-teachers">Manage Teachers</li>
+            <li data-target="approve-students">Approve Students</li>
+            <li data-target="profile">Profile</li>
+          </ul>
+          <button class="logout-btn">Logout</button>
+        </aside>
+        <main class="main-content">
+          <section id="dashboard" class="content">
+            <div class="admin-dashboard">
+              <h2>Admin Dashboard</h2>
+
+              <p class="dashboard-cards-loading">Loading...</p>
+
+              <div class="dashboard-cards">
+                <div class="dash-card">
+                  <h3>Total Teachers</h3>
+                  <p id="totalTeachers">0</p>
+                </div>
+
+                <div class="dash-card">
+                  <h3>Active Teachers</h3>
+                  <p id="activeTeachers">0</p>
+                </div>
+                <div class="dash-card">
+                  <h3>InActive Teachers</h3>
+                  <p id="inactiveTeachers">0</p>
+                </div>
+
+                <div class="dash-card">
+                  <h3>Pending Students</h3>
+                  <p id="pendingStudents">0</p>
+                </div>
+
+                <div class="dash-card">
+                  <h3>Approved Students</h3>
+                  <p id="approvedStudents">0</p>
+                </div>
+                <div class="dash-card">
+                  <h3>Rejected Students</h3>
+                  <p id="rejectedStudents">0</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="add-teacher" class="content hidden">
+            <div class="add-teacher-container">
+              <p class="add-teacher-title">Add Teacher</p>
+
+              <form class="add-teacher-form">
+                <div class="teacher-input-block">
+                  <p>Full Name</p>
+                  <input type="text" name="name" required />
+                </div>
+                <div class="teacher-input-block">
+                  <p>Email Id</p>
+                  <input type="text" name="email" required />
+                </div>
+                <div class="teacher-input-block">
+                  <p>Password</p>
+                  <input
+                    type="text"
+                    name="password"
+                    minlength="8"
+                    maxlength="10"
+                    required
+                  />
+                </div>
+                <div class="teacher-input-block">
+                  <p>Phone Number</p>
+                  <input type="text" name="phone" maxlength="10" required />
+                </div>
+                <div class="teacher-input-block custom-dropdown">
+                  <p>Select Department</p>
+                  <input
+                    type="hidden"
+                    name="department"
+                    class="hidden-input"
+                    required
+                  />
+                  <div class="selected">
+                    <span
+                      data-placeholder="Select Department"
+                      class="placeholder"
+                      >Select Department</span
+                    >
+                    <img src="/assets/dropdown.png" alt="dropdown-icon" />
+                  </div>
+                  <ul class="dropdown-list">
+                    <li data-value="CSE">CSE</li>
+                    <li data-value="ECE">ECE</li>
+                    <li data-value="EEE">EEE</li>
+                    <li data-value="MECH">Mechanical</li>
+                    <li data-value="CIVIL">Civil</li>
+                    <li data-value="IT">IT</li>
+                    <li data-value="MATHS">Mathematics</li>
+                    <li data-value="PHYSICS">Physics</li>
+                    <li data-value="CHEMISTRY">Chemistry</li>
+                  </ul>
+                </div>
+                <div class="teacher-input-block custom-dropdown">
+                  <p>Subject / Specialization</p>
+                  <input
+                    type="hidden"
+                    name="subject"
+                    required
+                    class="hidden-input"
+                  />
+                  <div class="selected">
+                    <span data-placeholder="Select Subject" class="placeholder"
+                      >Select Subject</span
+                    >
+                    <img src="/assets/dropdown.png" alt="dropdown-icon" />
+                  </div>
+                  <ul class="dropdown-list">
+                    <li data-value="Data Structures">Data Structures</li>
+                    <li data-value="Java Programming">Java Programming</li>
+                    <li data-value="Operating Systems">Operating Systems</li>
+                    <li data-value="DBMS">DBMS</li>
+                    <li data-value="Web Development">Web Development</li>
+
+                    <li data-value="Digital Electronics">
+                      Digital Electronics
+                    </li>
+                    <li data-value="VLSI">VLSI</li>
+
+                    <!-- IT -->
+                    <li data-value="Computer Networks">Computer Networks</li>
+                    <li data-value="Cyber Security">Cyber Security</li>
+
+                    <!-- Maths -->
+                    <li data-value="Linear Algebra">Linear Algebra</li>
+
+                    <!-- Physics -->
+                    <li data-value="Quantum Mechanics">Quantum Mechanics</li>
+                  </ul>
+                </div>
+                <div class="teacher-input-block custom-dropdown">
+                  <p>Qualification</p>
+                  <input
+                    type="hidden"
+                    class="hidden-input"
+                    name="qualification"
+                    required
+                  />
+                  <div class="selected">
+                    <span
+                      data-placeholder="Select Qualification"
+                      class="placeholder"
+                      >Select Qualification</span
+                    >
+                    <img src="/assets/dropdown.png" alt="dropdown-icon" />
+                  </div>
+                  <ul class="dropdown-list">
+                    <li value="B.Tech">B.Tech</li>
+                    <li value="M.Tech">M.Tech</li>
+                    <li value="M.Sc">M.Sc</li>
+                    <li value="MBA">MBA</li>
+                    <li value="PhD">PhD</li>
+                    <li value="MPhil">MPhil</li>
+                    <li value="Diploma">Diploma</li>
+                    <li value="Other">Other</li>
+                  </ul>
+                </div>
+                <div class="teacher-input-block">
+                  <p>Experience (Years)</p>
+                  <input type="number" name="experience" e" placeholder="e.g.,
+                  3" min="0" required />
+                </div>
+
+                <button type="submit" class="add-teacher-btn">
+                  Add Teacher
+                </button>
+              </form>
+            </div>
+          </section>
+          <section id="manage-teachers" class="content hidden">
+            <div class="mt-container">
+              <div class="mt-header">
+                <p class="mt-title">Manage Teachers</p>
+                <div class="mt-search-group">
+                  <input
+                    type="text"
+                    class="mt-input-search"
+                    placeholder="search for teacher.."
+                  />
+                  <div class="mt-filter-group">
+                    <div class="custom-dropdown">
+                      <input
+                        type="hidden"
+                        name="department"
+                        class="hidden-input mt-dept-input"
+                        required
+                      />
+                      <div class="selected">
+                        <span
+                          data-placeholder="Select Department"
+                          class="placeholder"
+                          >Select Department</span
+                        >
+                        <img src="/assets/dropdown.png" alt="dropdown-icon" />
+                      </div>
+                      <ul class="dropdown-list">
+                        <li data-value="All">All</li>
+                        <li data-value="CSE">CSE</li>
+
+                        <li data-value="ECE">ECE</li>
+                        <li data-value="EEE">EEE</li>
+                        <li data-value="MECH">Mechanical</li>
+                        <li data-value="CIVIL">Civil</li>
+                        <li data-value="IT">IT</li>
+                        <li data-value="MATHS">Mathematics</li>
+                        <li data-value="PHYSICS">Physics</li>
+                        <li data-value="CHEMISTRY">Chemistry</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-card-container"></div>
+            </div>
+          </section>
+          <section id="approve-students" class="content hidden">
+            <div class="approve-students-container">
+              <p class="approve-students-title">Approve Students</p>
+              <div class="student-cards-container"></div>
+            </div>
+          </section>
+          <section id="profile" class="content profile-section hidden">
+            <div class="profile-container">
+              <p class="profile-title">Profile</p>
+              <div class="profile-info">
+                <div class="info">
+                  <p>Name:</p>
+                  <p class="info-detail" data-field="name">priya</p>
+                </div>
+                <div class="info">
+                  <p>Email:</p>
+                  <p data-field="email" class="info-detail">priya@gmail.com</p>
+                </div>
+                <div class="info">
+                  <p>Phone:</p>
+                  <p data-field="phone" class="info-detail">123345678</p>
+                  <input
+                    type="text"
+                    required
+                    class="phone-input hidden"
+                    name="phone"
+                    minlength="10"
+                    maxlength="10"
+                    pattern="[0-9]*"
+                    inputmode="numeric"
+                  />
+                  <button class="phone-edit-btn">Edit</button>
+                  <button class="phone-save-btn hidden">save</button>
+                </div>
+                <div class="info">
+                  <p>Registered on:</p>
+                  <p data-field="registeredOn" class="info-detail">
+                    27th november
+                  </p>
+                </div>
+                <div class="info">
+                  <p>Last Login:</p>
+                  <p data-field="lastLogin" class="info-detail">
+                    13th 12:30 pm
+                  </p>
+                </div>
+              </div>
+              <!-- <button class="edit-btn">Edit Profile</button> -->
+            </div>
+          </section>
+        </main>
+      </div>
+      <div class="message-notification">
+        <p>Logged In Successfully</p>
+      </div>
+      <div class="loading">
+        <img src="../../../assets/spinner.gif" alt="spinner" />
+      </div>
+      <div class="edit-teacher-container">
+        <div class="form-wrapper">
+          <form class="edit-teacher-form">
+            <p class="edit-teacher-header">Edit Teacher Details</p>
+            <img
+              class="close-edit-teacher-form-btn"
+              src="/assets/cross.png"
+              alt="cross"
+            />
+            <div class="teacher-input-block">
+              <p>Full Name</p>
+              <input type="text" name="name" required />
+            </div>
+            <div class="teacher-input-block">
+              <p>Email Id</p>
+              <input type="text" name="email" required />
+            </div>
+            <div class="teacher-input-block">
+              <p>Phone Number</p>
+              <input type="text" name="phone" maxlength="10" required />
+            </div>
+            <div class="teacher-input-block custom-dropdown">
+              <p>Select Department</p>
+              <input
+                type="hidden"
+                name="department"
+                id="department"
+                class="hidden-input"
+                required
+              />
+              <div class="selected">
+                <span data-placeholder="Select Department" class="placeholder"
+                  >Select Department</span
+                >
+                <img src="/assets/dropdown.png" alt="dropdown-icon" />
+              </div>
+              <ul class="dropdown-list">
+                <li data-value="CSE">CSE</li>
+                <li data-value="ECE">ECE</li>
+                <li data-value="EEE">EEE</li>
+                <li data-value="MECH">Mechanical</li>
+                <li data-value="CIVIL">Civil</li>
+                <li data-value="IT">IT</li>
+                <li data-value="MATHS">Mathematics</li>
+                <li data-value="PHYSICS">Physics</li>
+                <li data-value="CHEMISTRY">Chemistry</li>
+              </ul>
+            </div>
+            <div class="teacher-input-block custom-dropdown">
+              <p>Subject / Specialization</p>
+              <input
+                type="hidden"
+                name="subject"
+                required
+                class="hidden-input"
+              />
+              <div class="selected">
+                <span data-placeholder="Select Subject" class="placeholder"
+                  >Select Subject</span
+                >
+                <img src="/assets/dropdown.png" alt="dropdown-icon" />
+              </div>
+              <ul class="dropdown-list">
+                <li data-value="Data Structures">Data Structures</li>
+                <li data-value="Java Programming">Java Programming</li>
+                <li data-value="Operating Systems">Operating Systems</li>
+                <li data-value="DBMS">DBMS</li>
+                <li data-value="Web Development">Web Development</li>
+
+                <li data-value="Digital Electronics">Digital Electronics</li>
+                <li data-value="VLSI">VLSI</li>
+
+                <!-- IT -->
+                <li data-value="Computer Networks">Computer Networks</li>
+                <li data-value="Cyber Security">Cyber Security</li>
+
+                <!-- Maths -->
+                <li data-value="Linear Algebra">Linear Algebra</li>
+
+                <!-- Physics -->
+                <li data-value="Quantum Mechanics">Quantum Mechanics</li>
+              </ul>
+            </div>
+            <div class="teacher-input-block custom-dropdown">
+              <p>Qualification</p>
+              <input
+                type="hidden"
+                class="hidden-input"
+                name="qualification"
+                required
+              />
+              <div class="selected">
+                <span
+                  data-placeholder="Select Qualification"
+                  class="placeholder"
+                  >Select Qualification</span
+                >
+                <img src="/assets/dropdown.png" alt="dropdown-icon" />
+              </div>
+              <ul class="dropdown-list">
+                <li value="B.Tech">B.Tech</li>
+                <li value="M.Tech">M.Tech</li>
+                <li value="M.Sc">M.Sc</li>
+                <li value="MBA">MBA</li>
+                <li value="PhD">PhD</li>
+                <li value="MPhil">MPhil</li>
+                <li value="Diploma">Diploma</li>
+                <li value="Other">Other</li>
+              </ul>
+            </div>
+            <div class="teacher-input-block">
+              <p>Experience (Years)</p>
+              <input
+                type="number"
+                name="experience"
+                placeholder="e.g., 3"
+                min="0"
+                required
+              />
+            </div>
+
+            <button type="submit" class="save-teacher-btn">Save</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="./adminLayout.js" type="module"></script>
+  </body>
+</html>

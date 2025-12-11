@@ -1,0 +1,178 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+/* General Page Setup */
+
+.message-notification {
+  background-color: #1f2937;
+  max-width: 350px;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  padding: 20px;
+  position: absolute;
+  top: 100px;
+  right: -400px;
+  transition: all 0.3s ease-in-out;
+}
+
+.show {
+  right: 20px;
+}
+.loading {
+  min-width: 100vw;
+  min-height: 100vh;
+  background-color: rgba(0, 0, 0, 0.211);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loading img {
+  width: 70px;
+  height: 70px;
+}
+
+.show-loading {
+  display: flex;
+}
+.hidden {
+  display: none;
+}
+.custom-dropdown {
+  position: relative;
+}
+
+.dropdown-list {
+  list-style: none;
+  border: 1px solid #374151;
+  /* border-radius: 5px; */
+  display: none;
+  background-color: #374151;
+  color: white;
+  position: absolute;
+  width: 100%; /* IMPORTANT */
+  left: 0;
+  top: 100%;
+  z-index: 999;
+  height: 130px;
+  overflow-y: auto;
+  /* border-radius: 10px; */
+}
+.dropdown-list li {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.dropdown-list li:hover {
+  background-color: #5b677c;
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background-color: #1f2937;
+  padding: 25px;
+  position: fixed;
+  width: 100%;
+}
+
+.logo {
+  color: #ef4444;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+/* Hero Section */
+.hero {
+  padding: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.hero-title {
+  font-size: 28px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: #374151;
+}
+
+.get-started-btn {
+  padding: 10px 30px;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.get-started-btn:hover {
+  background: #e43333;
+}
+.get-started-btn:active {
+  transform: scale(0.95);
+}
+
+/* Small phones */
+@media (max-width: 395px) {
+  .hero {
+    padding: 20px;
+  }
+
+  .hero-title {
+    font-size: 23px;
+    white-space: wrap;
+  }
+  .hero-sub {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+}
+
+/* Phones */
+@media (max-width: 600px) {
+}
+
+/* Tablets Portrait */
+@media (max-width: 768px) {
+}
+
+/* Tablets Landscape / Small Laptops */
+@media (max-width: 992px) {
+}
+
+/* Laptops / Desktops */
+@media (max-width: 1200px) {
+}
+
+/* Large Screens */
+@media (max-width: 1440px) {
+}

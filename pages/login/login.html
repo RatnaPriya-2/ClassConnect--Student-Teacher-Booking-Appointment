@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Role - Login</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./login.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <p class="logo">ClassConnect</p>
+      </header>
+      <!-- Role Selection Section -->
+      <div class="roles-login-block">
+        <!-- Login Form Section -->
+        <div class="login-form">
+          <h2 class="login-title">Login Form</h2>
+
+          <form>
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" required name="email" />
+            </div>
+
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" required name="password" />
+            </div>
+
+            <button class="login-btn">Login</button>
+          </form>
+        </div>
+        <div class="register-group">
+          <p>Student without an account?</p>
+          <div class="register-buttons">
+            <a href="/pages/register/register.html" class="register-link">
+              <button>Register here</button></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="message-notification">
+        <p>Logged In Successfully</p>
+      </div>
+      <div class="loading">
+        <img src="/assets/spinner.gif" alt="spinner" />
+      </div>
+    </div>
+    <script type="module" src="/scripts/firebase.js"></script>
+    <script type="module" src="/scripts/authState.js"></script>
+    <script src="./login.js" type="module"></script>
+  </body>
+</html>

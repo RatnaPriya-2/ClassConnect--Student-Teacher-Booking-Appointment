@@ -1,0 +1,270 @@
+.manage-slots {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.slots-group-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.slots-group {
+  width: 250px;
+  max-width: 300px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  /* gap: 15px; */
+  padding: 25px;
+  height: max-content;
+}
+
+.all-slots {
+  font-size: 24px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
+  font-weight: 500;
+  padding: 15px 0px;
+  border-bottom: 2px solid #5b677c68;
+}
+
+.slots-group-date {
+  text-align: center;
+  font-size: 20px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+  font-weight: 500;
+  /* padding-bottom:10px; */
+}
+.slots-group-items {
+  list-style: none;
+}
+
+.slots-group-items span {
+  font-size: 14px;
+  color: #ef4444;
+}
+
+.slot-item {
+  padding: 15px 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid #37415148;
+}
+
+.slot-item-time {
+  font-size: 17px;
+  font-weight: 500;
+  padding: 15px 0px;
+}
+
+.slot-time-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.slot-item-delete-btn,
+.add-slot-btn {
+  border: none;
+  padding: 8px 20px;
+  cursor: pointer;
+  background-color: #f86f68;
+  border-radius: 5px;
+  color: white;
+  font-size: 10px;
+  transition: all 0.3s ease;
+}
+
+.slot-item-delete-btn:hover {
+  background-color: #fd5656;
+}
+.slot-item-delete-btn:active {
+  transform: scale(0.95);
+}
+
+.add-slot-btn {
+  background-color: #ef4444;
+  padding: 10px 0px;
+  width: 150px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 5px;
+}
+.add-slot-btn:hover {
+  background-color: #e43333;
+}
+.add-slot-btn:active {
+  transform: scale(0.95);
+}
+
+.slot-modal-container {
+  background-color: rgba(0, 0, 0, 0.211);
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: none;
+  place-items: center;
+}
+
+.slot-modal {
+  width: 400px;
+  padding: 30px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: white;
+}
+.new-slot-title {
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+.slot-inputs-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.slot-inputs-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.slot-btns-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.slot-btns-group button {
+  padding: 8px 20px;
+  width: 120px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  border-radius: 5px;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.cancel-slot-btn {
+  background-color: #f86f68;
+}
+.cancel-slot-btn:hover {
+  background-color: #fd5656;
+}
+.save-slot-btn {
+  background-color: #4d5865;
+}
+.save-slot-btn:hover {
+  background-color: #3f4b5f;
+}
+
+.cance-slot-btn:active,
+.save-slot-btn:active {
+  transform: scale(0.95);
+}
+
+.message-notification {
+  background-color: #1f2937;
+  max-width: 350px;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  padding: 20px;
+  position: absolute;
+  top: 100px;
+  right: -400px;
+  transition: all 0.3s ease-in-out;
+}
+
+.show {
+  right: 20px;
+}
+.loading {
+  min-width: 100vw;
+  min-height: 100vh;
+  background-color: rgba(0, 0, 0, 0.211);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loading img {
+  width: 70px;
+  height: 70px;
+}
+
+.show-loading {
+  display: flex;
+}
+
+/* 4K & Large Monitors */
+@media (max-width: 2560px) {
+}
+
+/* Laptops & Desktops (Large) */
+@media (max-width: 1440px) {
+}
+
+/* Laptops / Small Desktops */
+@media (max-width: 1200px) {
+}
+
+/* Tablets Landscape */
+@media (max-width: 992px) {
+}
+
+/* Tablets Portrait */
+@media (max-width: 768px) {
+}
+
+/* Large Phones */
+@media (max-width: 600px) {
+  .slots-group-container {
+    justify-content: center;
+  }
+  .all-slots {
+    text-align: center;
+  }
+
+  .slot-modal {
+    width: 350px;
+  }
+}
+
+/* Regular Phones */
+@media (max-width: 480px) {
+}
+
+/* Small Phones */
+@media (max-width: 395px) {
+   .slot-modal {
+    width: 320px;
+  }
+}
+
+/* Extra Small Phones (very rare, but safe) */
+@media (max-width: 320px) {
+}

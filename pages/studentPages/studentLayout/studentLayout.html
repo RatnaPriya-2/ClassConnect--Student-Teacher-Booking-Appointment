@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./studentLayout.css" />
+    <link rel="stylesheet" class="tabCss" href="" />
+    <title>Student Dashboard</title>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <header class="header">
+        <p class="logo">ClassConnect</p>
+        <div class="top-bar">
+          <div class="user-info">
+            <p>Hello, <span></span> 👋</p>
+          </div>
+        </div>
+      </header>
+      <div class="main">
+        <aside class="sidebar">
+          <ul class="menu">
+            <li data-target="dashboard" class="active">Dashboard</li>
+            <li data-target="bookAnAppointment">Book an Appointment</li>
+            <li data-target="viewAllAppointments">View all appointments</li>
+            <li data-target="sendMessages">Send Messages</li>
+            <li data-target="viewAllMessages">View All Messages</li>
+            <li data-target="profile">Profile</li>
+          </ul>
+          <button class="logout-btn">Logout</button>
+        </aside>
+        <main class="main-content">
+          
+          <section id="dashboard" class="dashboard active"></section>
+          <section id="bookAnAppointment" class="bookAnAppointment"></section>
+          <section
+            id="viewAllAppointments"
+            class="viewAllAppointments"
+          ></section>
+
+          <section id="sendMessages" class="sendMessages"></section>
+          <section id="viewAllMessages" class="viewAllMessages"></section>
+          <section id="profile" class="profile"></section>
+        </main>
+      </div>
+    </div>
+    <div class="message-notification">
+      <p>Logged In Successfully</p>
+    </div>
+    <div class="loading">
+      <img src="../../../assets/spinner.gif" alt="spinner" />
+    </div>
+
+    <script src="studentLayout.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./teacherLayout.css" />
+
+    <title>Teacher Dashboard</title>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <header class="header">
+        <p class="logo">ClassConnect</p>
+        <div class="top-bar">
+          <div class="user-info">
+            <p>Hello, <span></span> 👋</p>
+          </div>
+        </div>
+      </header>
+      <div class="main">
+        <aside class="sidebar">
+          <ul class="menu">
+            <li data-target="dashboard" class="active">Dashboard</li>
+            <li data-target="manageSlots">Manageslots</li>
+            <li data-target="viewAllAppointments">View all appointments</li>
+            <li data-target="approveCancelAppointments">
+              Approve/Cancel appointments
+            </li>
+            <li data-target="viewMessages">View Messages</li>
+            <li data-target="profile">Profile</li>
+          </ul>
+          <button class="logout-btn">Logout</button>
+        </aside>
+        <main class="main-content">
+          <section id="dashboard" class="dashboard active"></section>
+          <section id="manageSlots" class="manageSlots"></section>
+          <section
+            id="viewAllAppointments"
+            class="viewAllAppointments"
+          ></section>
+          <section
+            id="approveCancelAppointments"
+            class="approveCancelAppointments"
+          ></section>
+          <section id="viewMessages" class="viewMessages"></section>
+          <section id="profile" class="profile"></section>
+        </main>
+      </div>
+    </div>
+    <div class="message-notification">
+      <p>Logged In Successfully</p>
+    </div>
+    <div class="loading">
+      <img src="../../../assets/spinner.gif" alt="spinner" />
+    </div>
+    <script src="./teacherLayout.js" type="module"></script>
+  </body>
+</html>

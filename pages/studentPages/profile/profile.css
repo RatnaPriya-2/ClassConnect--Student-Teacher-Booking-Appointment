@@ -1,0 +1,169 @@
+/* PROFILE */
+
+.profile-wrapper {
+  display: grid;
+  place-items: center;
+}
+
+.profile-section {
+  display: grid;
+  place-content: center;
+}
+
+.profile-title {
+  font-size: 24px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.profile-container {
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding: 30px;
+  border-radius: 10px;
+  margin: 0 auto;
+
+  /* box-shadow: 0px 0px 6px #374151; */
+}
+.profile-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #374151;
+  padding: 10px;
+  position: relative;
+}
+
+.edit-btn,
+.phone-edit-btn,
+.phone-save-btn {
+  min-width: 150px;
+  background-color: #ef4444;
+  border: none;
+  border-radius: 25px;
+  padding: 12px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.phone-edit-btn,
+.phone-save-btn {
+  min-width: 80px;
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 7px;
+  font-size: 12px;
+}
+
+.edit-btn:hover {
+  background-color: #e43333;
+  transform: scale(1.05);
+}
+
+.phone-save-btn:hover,
+.phone-edit-btn:hover {
+  background-color: #374151;
+}
+
+.edit-btn:active {
+  transform: scale(0.92);
+}
+
+.phone-input {
+  height: 40px;
+  padding: 0px 10px;
+  border-radius: 5px;
+}
+.skeleton {
+  background: #e0e0e0;
+  height: 16px;
+  width: 100px;
+  border-radius: 4px;
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 4K & Large Monitors */
+@media (max-width: 2560px) {
+  /* styles */
+}
+
+/* Laptops & Desktops (Large) */
+@media (max-width: 1440px) {
+  /* styles */
+}
+
+/* Laptops / Small Desktops */
+@media (max-width: 1200px) {
+}
+
+/* Tablets Landscape */
+@media (max-width: 992px) {
+  .profile-container {
+    max-width: 350px;
+    padding: 10px;
+  }
+
+  /* styles */
+}
+
+/* Tablets Portrait */
+@media (max-width: 768px) {
+}
+
+/* Large Phones */
+@media (max-width: 600px) {
+  .phone-edit-btn,
+  .phone-save-btn {
+    min-width: 60px;
+    right: 0px;
+    top: -2px;
+    padding: 4px;
+    font-size: 10px;
+  }
+  /* styles */
+}
+
+/* Regular Phones */
+@media (max-width: 480px) {
+  /* styles */
+}
+
+/* Small Phones */
+@media (max-width: 395px) {
+  .profile-section {
+    padding: 10px;
+  }
+  /* styles */
+}
+
+/* Extra Small Phones (very rare, but safe) */
+@media (max-width: 320px) {
+  /* styles */
+}

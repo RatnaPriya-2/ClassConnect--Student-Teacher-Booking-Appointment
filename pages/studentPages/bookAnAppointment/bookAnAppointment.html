@@ -1,0 +1,41 @@
+<div class="baa-container">
+  <div class="baa-header">
+    <p class="baa-title">Book an appointment</p>
+    <div class="baa-search-group">
+      <input
+        type="text"
+        class="baa-input-search"
+        placeholder="search for teacher.."
+      />
+      <div class="baa-filter-group">
+        <div class="custom-dropdown">
+          <input
+            type="hidden"
+            name="department"
+            class="hidden-input baa-dept-input"
+            required
+          />
+          <div class="selected">
+            <span data-placeholder="Select Department" class="placeholder"
+              >Select Department</span
+            >
+            <img src="/assets/dropdown.png" alt="dropdown-icon" />
+          </div>
+          <ul class="dropdown-list">
+            <li data-value="All">All</li>
+            <li data-value="CSE">CSE</li>
+            <li data-value="ECE">ECE</li>
+            <li data-value="EEE">EEE</li>
+            <li data-value="MECH">Mechanical</li>
+            <li data-value="CIVIL">Civil</li>
+            <li data-value="IT">IT</li>
+            <li data-value="MATHS">Mathematics</li>
+            <li data-value="PHYSICS">Physics</li>
+            <li data-value="CHEMISTRY">Chemistry</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="baa-card-container"></div>
+</div>

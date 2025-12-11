@@ -1,0 +1,150 @@
+.approve-students-container {
+  width: 100%;
+  height: 100%;
+  color: #374151;
+}
+.approve-students-title {
+  font-size: 24px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+  padding-bottom: 15px;
+  border-bottom: 2px solid #5b677c68;
+}
+
+.student-cards-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px 0px;
+}
+.student-card {
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.student-header {
+  background-color: #374151;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.slot-details span {
+  color: #fe6363;
+  display: inline-block;
+  font-size: 14px;
+}
+
+.student-name {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fe6363;
+}
+
+.student-header :nth-child(2),
+.student-header :nth-child(3) {
+  font-size: 14px;
+}
+
+.slot-details {
+  background-color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.slot-details p {
+  font-weight: 500;
+  font-size: 17px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-evenly;
+  padding-bottom: 15px;
+}
+
+.action-buttons button {
+  padding: 8px 0px;
+  width: 100px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  color: white;
+  transition: all 0.3s ease;
+}
+.approve-btn {
+  background-color: #606f87;
+}
+.approve-btn:hover {
+  background-color: #3f4b5f;
+}
+.cancel-btn {
+  background-color: #f86f68;
+}
+.cancel-btn:hover {
+  background-color: #fc4a4a;
+}
+
+.loading-msg {
+  font-size: 18px;
+  padding: 20px;
+}
+
+/* 4K & Large Monitors */
+@media (max-width: 2560px) {
+}
+
+/* Laptops & Desktops (Large) */
+@media (max-width: 1440px) {
+}
+
+/* Laptops / Small Desktops */
+@media (max-width: 1200px) {
+}
+
+/* Tablets Landscape */
+@media (max-width: 992px) {
+  
+}
+
+/* Tablets Portrait */
+@media (max-width: 768px) {
+}
+
+/* Large Phones */
+@media (max-width: 600px) {
+  .cards {
+    justify-content: center;
+  }
+  .approve-students-title {
+    text-align: center;
+    font-size: 20px;
+  }
+  .student-cards-container{
+    justify-content: center;
+  }
+}
+/* Regular Phones */
+@media (max-width: 480px) {
+}
+
+/* Small Phones */
+@media (max-width: 395px) {
+}
+
+/* Extra Small Phones (very rare, but safe) */
+@media (max-width: 320px) {
+}

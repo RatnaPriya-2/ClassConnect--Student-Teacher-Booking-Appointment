@@ -1,0 +1,38 @@
+<div class="profile-container">
+  <p class="profile-title">Profile</p>
+  <div class="profile-info">
+    <div class="info">
+      <p>Name:</p>
+      <p class="info-detail skeleton" data-field="name"></p>
+    </div>
+    <div class="info">
+      <p>Email:</p>
+      <p data-field="email" class="info-detail skeleton"></p>
+    </div>
+    <div class="info">
+      <p>Phone:</p>
+      <p data-field="phone" class="info-detail skeleton"></p>
+      <input
+        type="text"
+        required
+        class="phone-input hidden"
+        name="phone"
+        minlength="10"
+        maxlength="10"
+        pattern="[0-9]*"
+        inputmode="numeric"
+      />
+      <button class="phone-edit-btn">Edit</button>
+      <button class="phone-save-btn hidden">save</button>
+    </div>
+    <div class="info">
+      <p>Registered on:</p>
+      <p data-field="registeredOn" class="info-detail skeleton"></p>
+    </div>
+    <div class="info">
+      <p>Last Login:</p>
+      <p data-field="lastLogin" class="info-detail skeleton"></p>
+    </div>
+  </div>
+  <!-- <button class="edit-btn">Edit Profile</button> -->
+</div>

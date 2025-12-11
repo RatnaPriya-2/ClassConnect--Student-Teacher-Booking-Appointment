@@ -1,0 +1,341 @@
+/* General Layout */
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #374151;
+}
+
+/* Header */
+.header {
+  background: #1f2937;
+  padding: 0px 20px;
+  position: fixed;
+  width: 100%;
+  padding: 25px;
+}
+
+.logo {
+  color: #ef4444;
+  font-size: 30px;
+  font-weight: 500;
+}
+.roles-register-block {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  padding: 30px;
+  margin-top: 100px;
+}
+
+/* Role Selection */
+.roles-container {
+  text-align: center;
+}
+
+.role-title {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.roles {
+  display: flex;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.role-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid rgb(190, 190, 190);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.role-card:hover {
+  background: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.role-input {
+  display: none;
+}
+
+.role-circle {
+  width: 13px;
+  height: 13px;
+  border: 2px solid gray;
+  border-radius: 50%;
+  transition: 0.25s;
+}
+
+.role-input:checked + .role-circle {
+  border-color: #ef4444;
+  background: #ef4444;
+}
+
+.role-input:checked + .role-circle + .role-text {
+  color: #ef4444;
+}
+
+/* Login Form */
+.registration-form {
+  width: 40%;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.357);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.registration-title {
+  font-size: 24px;
+  margin-bottom: 30px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: white;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #fc9292; /* Red thumb */
+}
+
+/* Input Groups */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.input-group label,
+.input-group p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  padding: 10px;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+}
+
+/* Register Link */
+.register-group {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.register-link {
+  font-size: 16px;
+  margin-left: 8px;
+  font-weight: 500;
+  color: #ef4444;
+  display: inline-block;
+  transition: 0.25s ease;
+}
+
+.register-link:hover {
+  color: rgb(225, 29, 72);
+  transform: scale(1.1);
+}
+
+/* Login Button */
+.register-btn {
+  width: 150px;
+  margin: 20px auto 0;
+  display: block;
+  padding: 12px;
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  background: #e43333;
+}
+.register-btn:active {
+  transform: scale(0.95);
+}
+
+.message-notification {
+  background-color: #374151;
+  max-width: 400px;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  padding: 20px 20px;
+  position: fixed;
+  top: 100px;
+  right: -400px;
+  transition: all 0.3s ease-in-out;
+}
+
+.show {
+  right: 20px;
+}
+
+.loading {
+  min-width: 100vw;
+  min-height: 100vh;
+  background-color: rgba(0, 0, 0, 0.211);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index:20000000;
+}
+
+.loading img {
+  width: 70px;
+  height: 70px;
+}
+
+.show-loading {
+  display: flex;
+}
+
+.teacher-input-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.teacher-input-block input {
+  padding: 10px;
+  border: 1px solid #374151;
+  border-radius: 5px;
+}
+
+.selected {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #374151;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selected img {
+  width: 15px;
+  height: 15px;
+}
+
+.placeholder {
+  font-size: 14px;
+  color: #606f87;
+}
+
+.custom-dropdown {
+  position: relative;
+  display: none;
+}
+
+.dropdown-list {
+  list-style: none;
+  border: 1px solid #374151;
+  /* border-radius: 5px; */
+  display: none;
+  background-color: #374151;
+  color: white;
+  position: absolute;
+  width: 100%; /* IMPORTANT */
+  left: 0;
+  top: 100%;
+  z-index: 999;
+  height: 130px;
+  overflow-y: auto;
+  /* border-radius: 10px; */
+}
+.dropdown-list li {
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropdown-list li:hover {
+  background-color: #5b677c;
+}
+
+#roll-number-input {
+  display: none;
+}
+
+/* Small phones */
+@media (max-width: 395px) {
+}
+@media (max-width: 480px) {
+  .roles-register-block {
+    padding: 30px 0px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+}
+
+/* Tablets Portrait */
+@media (max-width: 768px) {
+}
+
+/* Tablets Landscape / Small Laptops */
+@media (max-width: 992px) {
+}
+
+/* Laptops / Desktops */
+@media (max-width: 1200px) {
+  .roles-register-block {
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+  }
+
+  .registration-form {
+    width: 80%;
+  }
+}
+
+/* Large Screens */
+@media (max-width: 1440px) {
+}

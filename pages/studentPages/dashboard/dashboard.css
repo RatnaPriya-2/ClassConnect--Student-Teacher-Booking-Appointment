@@ -1,0 +1,190 @@
+.student-dashboard-home {
+  color: #374151;
+}
+
+/* Greeting */
+.greeting-box h2 {
+  font-size: 26px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+.greeting-box p {
+  margin-top: 5px;
+}
+
+/* Stats Grid */
+.stats-container {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: #f77d7d;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+/* Sections */
+.section-box {
+  margin-top: 35px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Today's Appointments */
+.today-list,
+.upcoming-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.today-item,
+.upcoming-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.today-item {
+  max-width: 350px;
+}
+
+.teacher-name {
+  font-weight: bold;
+}
+
+.appt-time {
+  color: #374151;
+}
+
+/* Status badge */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: white;
+}
+
+.status-badge.pending {
+  background: #ffa502;
+}
+.status-badge.approved {
+  background: #2ed573;
+}
+.status-badge.cancelled {
+  background: #ff4757;
+}
+
+/* Empty Message */
+.empty-msg {
+  text-align: center;
+  color: #777;
+  padding: 10px 0;
+}
+
+.section-box {
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+  margin: 20px auto;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.upcoming-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.slot-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #5b677c68;
+  transition: transform 0.2s, box-shadow 0.2s;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.slot-card span {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.slot-date {
+  font-weight: bold;
+  color: #ef4444;
+}
+
+.slot-time {
+  font-weight: 500;
+}
+
+.slot-status {
+  font-weight: 500;
+
+  border-radius: 12px;
+}
+
+.slot-card.booked .slot-status {
+  background-color: #ffe0b2;
+  color: #e65100;
+}
+
+.slot-card.free .slot-status {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #999;
+  margin-top: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Laptops / Small Desktops */
+@media (max-width: 1200px) {
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Regular Phones */
+@media (max-width: 480px) {
+  .stats-container {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .greeting-box h2 {
+    font-size: 20px;
+  }
+
+  /* styles */
+}

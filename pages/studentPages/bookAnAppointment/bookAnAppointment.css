@@ -1,0 +1,314 @@
+/* manage teachers */
+
+.baa-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  color: #374151;
+}
+.baa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.baa-title {
+  font-size: 24px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.baa-search-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.baa-input-search {
+  padding: 10px;
+  border-radius: 5px;
+  max-width: 200px;
+}
+.baa-filter-group .custom-dropdown {
+  width: 250px;
+}
+.baa-card-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.card {
+  width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0px 0px 15px 0px;
+  box-shadow: 0 0px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  position: relative;
+}
+
+.gray-card {
+  height: 100%;
+  width: 100%;
+  background-color: #3a475c78;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.gray-card p {
+  padding: 12px 20px;
+  border-radius: 5px;
+  background-color: white;
+  z-index: 99999;
+}
+
+.hidden {
+  display: none;
+}
+
+.intro-group {
+  display: flex;
+  align-items: center;
+  background-color: #374151;
+  border-radius: 8px 8px 0 0;
+}
+.initials {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  color: #ef4444;
+  font-weight: 400;
+  font-size: 40px;
+}
+
+.intro-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+}
+
+.intro-info p {
+  color: white;
+}
+
+.intro-group p {
+  font-size: 14px;
+}
+
+.intro-group p:nth-child(1) {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.details-group {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.details-group p {
+  font-size: 14px;
+}
+.book-an-appointment-btn-group {
+  display: flex;
+  justify-content: space-around;
+}
+
+.book-an-appointment-btn-group button {
+  width: 200px;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 8px 0px;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.book-an-appointment-btn-group button {
+  background-color: #f86f68;
+}
+.book-an-appointment-btn-group button:hover {
+  background-color: #fc4a4a;
+}
+.book-an-appointment-group button:active,
+.action-buttons button:active {
+  transform: scale(0.95);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: white;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #fc9292; /* Red thumb */
+}
+
+.selected {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #374151;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.selected span {
+  font-size: 14px;
+}
+
+.selected img {
+  width: 15px;
+  height: 15px;
+}
+
+.placeholder {
+  font-size: 14px;
+  color: #606f87;
+}
+
+.custom-dropdown {
+  position: relative;
+}
+
+.dropdown-list {
+  list-style: none;
+  border: 1px solid #374151;
+  /* border-radius: 5px; */
+  display: none;
+  background-color: #374151;
+  color: white;
+  position: absolute;
+  width: 100%; /* IMPORTANT */
+  left: 0;
+  top: 100%;
+  z-index: 999;
+  height: 130px;
+  overflow-y: auto;
+  /* border-radius: 10px; */
+}
+.dropdown-list li {
+  padding: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dropdown-list li:hover {
+  background-color: #5b677c;
+}
+.loading {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.211);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading img {
+  width: 70px;
+  height: 70px;
+}
+
+.show-loading {
+  display: flex;
+}
+
+/* 4K & Large Monitors */
+@media (max-width: 2560px) {
+  /* styles */
+}
+
+/* Laptops & Desktops (Large) */
+@media (max-width: 1440px) {
+  /* styles */
+}
+
+/* Laptops / Small Desktops */
+@media (max-width: 1200px) {
+}
+
+/* Tablets Landscape */
+@media (max-width: 992px) {
+  .baa-header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .baa-card-container {
+    justify-content: center;
+  }
+
+  /* styles */
+}
+
+/* Tablets Portrait */
+@media (max-width: 768px) {
+  section {
+    padding: 20px;
+  }
+  .baa-card-container {
+    justify-content: center;
+  }
+}
+
+/* Large Phones */
+@media (max-width: 600px) {
+  .baa-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .baa-card-container {
+    justify-content: center;
+  }
+  .baa-header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .baa-search-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .baa-input-search {
+    min-width: 250px;
+  }
+
+  /* styles */
+}
+
+/* Regular Phones */
+@media (max-width: 480px) {
+  /* styles */
+}
+
+/* Small Phones */
+@media (max-width: 395px) {
+  /* styles */
+}
+
+/* Extra Small Phones (very rare, but safe) */
+@media (max-width: 320px) {
+  /* styles */
+}
