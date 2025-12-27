@@ -77,6 +77,34 @@ This workflow ensures structured scheduling and prevents conflicts.
 
 ---
 
+## 🧪 Application Verification Steps
+
+Follow the steps below to verify the complete functionality of the application:
+
+### 🛠️ Admin Verification
+1. Register and log in as Admin.
+2. Create teacher accounts and provide login credentials.
+3. Review and approve student registrations.
+4. Monitor overall system activity and user access.
+
+### 👨‍🏫 Teacher Verification
+1. Log in using admin-provided credentials.
+2. Create and manage available appointment slots.
+3. View appointment requests from students.
+4. Approve or cancel appointment requests.
+5. View and respond to student messages.
+
+### 🎓 Student Verification
+1. Register as a student using the public registration form.
+2. Wait for Admin approval.
+3. Log in after approval.
+4. Browse available teachers and appointment slots.
+5. Book an appointment slot.
+6. Track appointment status and history.
+7. Send messages to teachers and view responses.
+
+---
+
 ## 📦 Data Handling & Firestore Structure
 
 The application uses **Firebase Firestore** to store:
@@ -93,7 +121,6 @@ The data structure is designed to be:
 ---
 
 ## 🧰 Tech Stack
-
 - **Frontend:** HTML, CSS, JavaScript  
 - **Authentication:** Firebase Authentication  
 - **Database:** Firebase Firestore  
@@ -101,7 +128,6 @@ The data structure is designed to be:
 ---
 
 ## 📌 Project Highlights
-
 - Role-based access control (Admin / Teacher / Student)
 - Secure authentication and approval workflow
 - Slot-based appointment scheduling
@@ -112,7 +138,6 @@ The data structure is designed to be:
 ---
 
 ## 📄 Notes
-
 - The project focuses on appointment management, access control, and real-time communication.
 - Designed to demonstrate frontend development skills combined with Firebase backend services.
 - Suitable for academic projects and full-stack portfolio demonstrations.
@@ -120,7 +145,6 @@ The data structure is designed to be:
 ---
 
 ## 👩‍💻 Developer
-
 **Ratna Priya Tiyyagura**
 
 ---
