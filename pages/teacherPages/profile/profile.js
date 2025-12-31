@@ -1,4 +1,4 @@
-import fecthCurrentUser from "../../../scripts/authState.js";
+import fetchCurrentUser from "../../../scripts/authState.js";
 import { db, doc, updateDoc } from "../../../scripts/firebase.js";
 import showNotification from "../../../scripts/showNotification.js";
 
@@ -11,7 +11,9 @@ const profile = async () => {
   let loader = document.querySelector(".loading");
 
   let isLoading = false;
-  let currentUser = await fecthCurrentUser();
+  let currentUser = await fetchCurrentUser();
+
+  console.log(currentUser)
 
   const fetchUserDetails = async () => {
     try {

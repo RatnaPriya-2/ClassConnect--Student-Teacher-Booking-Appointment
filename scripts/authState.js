@@ -1,9 +1,6 @@
 import { onAuthStateChanged, auth, getDoc, db, doc } from "./firebase.js";
 
-let currentUser = null;
-let storedUserInfo = JSON.parse(sessionStorage.getItem("user")) || {};
-
-const fecthCurrentUser = async () => {
+const fetchCurrentUser = async () => {
   return new Promise((res, rej) => {
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
@@ -11,11 +8,19 @@ const fecthCurrentUser = async () => {
       }
 
       try {
+        console.log(user);
         const userRef = doc(db, "users", user.uid);
         const userSnap = await getDoc(userRef);
         const userDetails = await userSnap.data();
-        currentUser = { uid: user.uid, ...storedUserInfo, ...userDetails };
-        res(currentUser);
+        userDetails.registeredOn = new Date(
+          user.metadata.creationTime
+        ).toLocaleDateString();
+        userDetails.lastLogin = new Date(
+          user.metadata.lastSignInTime
+        ).toLocaleString();
+        console.log(userDetails);
+
+        res({ uid: user.uid, ...userDetails });
       } catch (error) {
         res(error);
       }
@@ -23,4 +28,4 @@ const fecthCurrentUser = async () => {
   });
 };
 
-export default fecthCurrentUser;
+export default fetchCurrentUser;

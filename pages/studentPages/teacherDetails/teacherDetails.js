@@ -1,5 +1,5 @@
-import fecthCurrentUser from "../../../scripts/authState.js";
-import showNotification from "../../../scripts/messageNotification.js";
+import fetchCurrentUser from "../../../scripts/authState.js";
+import showNotification from "../../../scripts/showNotification.js";
 
 import { showLoader, hideLoader } from "../../../scripts/loaders.js";
 import {
@@ -15,7 +15,8 @@ import {
 const teacherDetails = async (id) => {
   let teacherPage = document.querySelector(".teacher-page");
 
-  let currentUser = await fecthCurrentUser();
+  let currentUser = await fetchCurrentUser();
+
   let teacherId = id;
   let isLoading = false;
   // Skeleton loading

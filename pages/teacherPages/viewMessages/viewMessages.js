@@ -38,8 +38,6 @@ const viewMessages = async () => {
   const allMessages = msgSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
   console.log(allMessages);
 
-  console.log(allMessages[0].receiverId === user.uid);
-
   // --- Extract student IDs ---
   const studentIds = [...new Set(allMessages.map((m) => m.senderId))];
 

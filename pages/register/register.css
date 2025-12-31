@@ -236,7 +236,7 @@ form {
 }
 
 .teacher-input-block {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 5px;
 }

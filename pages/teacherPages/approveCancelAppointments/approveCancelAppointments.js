@@ -83,7 +83,7 @@ const approveCancelAppointment = async () => {
 
     studentCardsContainer.innerHTML = "";
     if (finalData.length <= 0) {
-      studentCardsContainer.innerHTML = `<p>No Students to approve...</p>`;
+      studentCardsContainer.innerHTML = `<p>No appointments to approve...</p>`;
     }
 
     finalData.map((data) => createCard(data));

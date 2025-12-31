@@ -1,7 +1,7 @@
 /**********************
  * IMPORTS
  **********************/
-import fecthCurrentUser from "../../../scripts/authState.js";
+// import fetchCurrentUser from "../../../scripts/authState.js";
 import {
   auth,
   getDoc,
@@ -24,9 +24,14 @@ import showNotification from "../../../scripts/showNotification.js";
  * GLOBAL VARIABLES
  **********************/
 let isLoading = false;
+
 const capitalise = (word) => {
   return word[0].toUpperCase() + word.slice(1);
 };
+
+//fetch user details
+
+let currentUser = JSON.parse(sessionStorage.getItem("user"));
 
 let menuItems = document.querySelectorAll(".menu li");
 let contentSections = document.querySelectorAll(".content");
@@ -63,11 +68,6 @@ let closeEditTeacherBtn = document.querySelector(
   ".close-edit-teacher-form-btn"
 );
 let saveTeacherBtn = document.querySelector(".save-teacher-btn");
-
-/**********************
- * AUTH STATE
- **********************/
-let currentUser = await fecthCurrentUser();
 
 /**********************
  * INPUT VALIDATION
@@ -139,18 +139,11 @@ dropdowns.forEach((dropdown) => {
   });
 });
 
-/**********************
- * PROFILE SECTION
- **********************/
-let userInfo = JSON.parse(sessionStorage.getItem("user")) || null;
-
-console.log(userInfo)
-
-console.log(currentUser)
+console.log(currentUser);
 
 const fetchUserDetails = async () => {
   try {
-    if (!userInfo) {
+    if (!currentUser) {
       window.location.href = "/pages/login/login.html";
       return;
     }
@@ -158,13 +151,12 @@ const fetchUserDetails = async () => {
     console.log(userInfoBlocks);
 
     userInfoBlocks.forEach((block) => {
-
       let field = block.dataset.field;
-      console.log(field)
+      console.log(field);
       if (field === "name") {
-        block.innerText = capitalise(currentUser.name)
+        block.innerText = capitalise(currentUser.name);
       } else {
-        block.innerText = userInfo[field];
+        block.innerText = currentUser[field];
       }
     });
   } catch (error) {
@@ -346,7 +338,11 @@ const displayTeachers = async () => {
     allTeacherCards += createTeacherCard(teacher);
   });
 
-  teacherCardContainer.innerHTML = allTeacherCards;
+  if (finalTeachers.length > 0) {
+    teacherCardContainer.innerHTML = allTeacherCards;
+  } else {
+    teacherCardContainer.innerHTML = `<p>No teachers found..</p>`;
+  }
 
   document
     .querySelectorAll(".edit-delete-btn-group button")
@@ -495,7 +491,6 @@ const createTeacherCard = (card) => {
       <p><strong>Phone : </strong>${phone}</p>
       <p><strong>Experience : </strong>${experience} Years</p>
       <p><strong>Qualification : </strong>${qualification}</p>
-      
     </div>
     <div class="edit-delete-btn-group">
       <button data-id=${id}>Update</button>
@@ -624,8 +619,6 @@ const dashboardStats = {
 let dashboardCards = document.querySelector(".dashboard-cards");
 let dashBoardCardsLoading = document.querySelector(".dashboard-cards-loading");
 const fetchCompleteData = async () => {
-  dashboardCards.style.display = "none";
-  dashBoardCardsLoading.style.display = "block";
   try {
     const teacherColl = collection(db, "teachers");
     const studentColl = collection(db, "students");
@@ -665,9 +658,11 @@ const fetchCompleteData = async () => {
     for (let stat in dashboardStats) {
       dashboardStats[stat].innerText = allData[stat].length;
     }
-    dashboardCards.style.display = "grid";
     dashBoardCardsLoading.style.display = "none";
-  } catch (error) {}
+    dashboardCards.classList.remove("hidden");
+  } catch (error) {
+    console.log(error.message);
+  }
 };
 
 await fetchCompleteData();

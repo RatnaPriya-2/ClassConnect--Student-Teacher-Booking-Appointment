@@ -80,7 +80,7 @@ const bookAnAppointment = async () => {
       isFull ? "disabled" : ""
     }>Book an appointment</button>
     </div>
-    <div class= ${isFull ? "gray-card" : "hidden"}>
+    <div class="${isFull ? "gray-card" : "hidden"}">
       <p>No slots available</p>
     </div>
   `;
@@ -147,16 +147,20 @@ const bookAnAppointment = async () => {
     );
     let html = await response.text();
     container.innerHTML = html;
-
-    const module = await import(
-      `/pages/studentPages/teacherDetails/teacherDetails.js`
-    );
-    console.log(module.default);
-    module.default(id);
-
     const css = document.querySelector(".tabCss");
 
     css.href = `/pages/studentPages/teacherDetails/teacherDetails.css`;
+
+    try {
+      const module = await import(
+        "/pages/studentPages/teacherDetails/teacherDetails.js"
+      );
+      console.log("Module loaded:", module);
+      console.log(module.default);
+      module.default(id);
+    } catch (e) {
+      console.error("Dynamic import failed", e);
+    }
   };
 };
 

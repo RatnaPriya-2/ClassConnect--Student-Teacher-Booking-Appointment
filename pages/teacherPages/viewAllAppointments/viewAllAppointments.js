@@ -75,9 +75,10 @@ const viewAllAppointments = async () => {
     Object.values(cardsContainers).forEach((c) => (c.innerHTML = ""));
 
     if (allStudentData.length <= 0) {
-      Object.values(cardsContainers).forEach(
-        (c) => (c.innerHTML = `<p>No data found..</p>`)
-      );
+      Object.keys(cardsContainers).forEach((c) => {
+        let div = cardsContainers[c];
+        div.innerHTML = `<p>No ${c} appointments found..</p>`;
+      });
     } else {
       let filteredData = allStudentData.filter(
         (item) => item.slotInfo.status === status

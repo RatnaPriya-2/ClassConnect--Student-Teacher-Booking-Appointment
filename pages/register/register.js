@@ -15,14 +15,21 @@ let dropdowns = document.querySelectorAll(".custom-dropdown");
 let rolesContainer = document.querySelector(".roles-container");
 let rollNumberInput = document.querySelector("#roll-number-input");
 let allInputs = document.querySelectorAll("input");
-let rollInput = rollNumberInput.querySelector("input");
+let teacherInputBlock = document.querySelector(".teacher-input-block");
 
 let loader = document.querySelector(".loading");
 let registrationForm = document.querySelector("form");
 
 rolesContainer.addEventListener("change", (e) => {
+  console.log(e.target.value);
   role = e.target.value;
-  handleRole(role);
+  if (role === "student") {
+    rollNumberInput.style.display = "flex";
+    teacherInputBlock.style.display = "flex";
+  } else {
+    rollNumberInput.style.display = "none";
+    teacherInputBlock.style.display = "none";
+  }
 });
 console.log(rollNumberInput);
 
@@ -43,24 +50,6 @@ allInputs.forEach((input) => {
     inputValidation(input);
   }
 });
-
-const handleRole = (role) => {
-  let dropdown = document.querySelector(".custom-dropdown");
-
-  if (role === "student") {
-    dropdown.style.display = "block";
-    rollNumberInput.style.display = "flex";
-
-    rollInput.disabled = false;
-    rollInput.setAttribute("required", "true");
-  } else {
-    dropdown.style.display = "none";
-    rollNumberInput.style.display = "none";
-
-    rollInput.disabled = true;
-    rollInput.removeAttribute("required");
-  }
-};
 
 dropdowns.forEach((dropdown) => {
   let hiddenInput = dropdown.querySelector(".hidden-input");

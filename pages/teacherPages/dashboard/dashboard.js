@@ -98,7 +98,8 @@ const dashboard = async () => {
     let messageRef = collection(db, "messages");
     const q = query(
       messageRef,
-      where("receiverId", "==", user.uid, "status", "==", "open")
+      where("receiverId", "==", user.uid),
+      where("status", "==", "open")
     );
     const messageSnap = await getDocs(q);
     pendingMessages.innerText = messageSnap.docs.length;

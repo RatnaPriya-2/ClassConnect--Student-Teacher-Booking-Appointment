@@ -49,34 +49,33 @@ const submitLoginData = async (e) => {
     let userSnap = await getDoc(userRef);
     if (userSnap.exists()) {
       let userDetails = userSnap.data();
-      console.log(userDetails);
 
       if (userDetails.status === "pending") {
-        showNotification("Your account is not approved yet.");
+        showNotification("Your account is not approved yet. Contact Admin");
         signOut(auth);
         return;
       }
       if (userDetails.status === "rejected") {
-        showNotification("Your registration was rejected.");
+        showNotification("Your registration was rejected. Contact Admin");
         auth.signOut();
         return;
       }
       if (userDetails.status === "Inactive") {
-        showNotification("Your account is inactive. Contact admin.");
+        showNotification("Your account is inactive. Contact Admin.");
         auth.signOut();
         return;
       }
-      userInfo.name = userDetails.username;
-      userInfo.email = userDetails.email;
-      userInfo.phone = userDetails.phone;
 
-      userInfo.registeredOn = new Date(
+      userDetails.registeredOn = new Date(
         user.metadata.creationTime
       ).toLocaleDateString();
-      userInfo.lastLogin = new Date(
+      userDetails.lastLogin = new Date(
         user.metadata.lastSignInTime
       ).toLocaleString();
-      sessionStorage.setItem("user", JSON.stringify(userInfo));
+      sessionStorage.setItem(
+        "user",
+        JSON.stringify({ uid: user.uid, ...userDetails })
+      );
       showNotification("Logged In Successfully");
       navigate(userDetails.role);
     }
@@ -98,4 +97,3 @@ const submitLoginData = async (e) => {
 };
 
 loginForm.addEventListener("submit", submitLoginData);
-// googleLoginBtn.addEventListener("click", googleLogin);

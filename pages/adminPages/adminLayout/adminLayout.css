@@ -52,7 +52,6 @@ section {
 .dashboard-cards-loading {
   padding: 20px 0px;
   font-size: 20px;
-  display: none;
 }
 .dashboard-cards {
   display: grid;
@@ -232,7 +231,7 @@ section {
   font-size: 16px;
   border-radius: 5px;
   padding: 20px;
-  position: absolute;
+  position: fixed;
   top: 100px;
   right: -400px;
   transition: all 0.3s ease-in-out;
@@ -253,7 +252,7 @@ section {
   display: none;
   align-items: center;
   justify-content: center;
-  z-index:20000000;
+  z-index: 20000000;
 }
 
 .loading img {
